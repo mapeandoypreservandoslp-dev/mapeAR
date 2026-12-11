@@ -20,8 +20,8 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #0f172a;
-            color: #f8fafc;
+            background-color: #09090b;
+            color: #ffffff;
         }
         h1, h2, h3, .font-display {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -44,7 +44,7 @@
             top: 50%;
             transform: translate3d(-50%, -50%, 0);
             border-radius: 999px;
-            box-shadow: 0px 3px 10px 3px rgba(0, 0, 0, 0.5);
+            box-shadow: 0px 3px 10px 3px rgba(0, 0, 0, 0.7);
             background-color: rgba(255, 255, 255, 0.15);
             overflow: hidden;
         }
@@ -53,7 +53,7 @@
             transition: visibility 0.3s;
         }
         .update-bar {
-            background-color: #10b981;
+            background-color: #dc2626;
             width: 0%;
             height: 100%;
             border-radius: 999px;
@@ -69,31 +69,31 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
+<body class="min-h-screen flex flex-col selection:bg-red-600 selection:text-white">
 
     <!-- NAVBAR / ENCABEZADO -->
-    <header class="sticky top-0 z-40 bg-slate-900/85 backdrop-blur-md border-b border-slate-800">
+    <header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <!-- Logo y Nombre del Proyecto -->
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-950/50">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center shadow-lg shadow-red-950/50 border border-red-500/30">
                     <i data-lucide="box" class="w-6 h-6 text-white"></i>
                 </div>
                 <div>
                     <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white leading-none">
                         Mapeando y Preservando
                     </h1>
-                    <p class="text-xs text-slate-400 mt-0.5">Patrimonio Digital 3D & AR</p>
+                    <p class="text-xs text-zinc-400 mt-0.5">Patrimonio Digital 3D & AR</p>
                 </div>
             </div>
 
             <!-- Botón de Guía / Info para subir modelos -->
             <div class="flex items-center gap-2">
-                <span id="total-counter" class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
+                <span id="total-counter" class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-zinc-900 text-zinc-200 border border-zinc-800">
                     0 Modelos
                 </span>
-                <button onclick="toggleModal('guide-modal', true)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
-                    <i data-lucide="folder-git-2" class="w-4 h-4 text-emerald-400"></i>
+                <button onclick="toggleModal('guide-modal', true)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-800 transition">
+                    <i data-lucide="folder-git-2" class="w-4 h-4 text-red-500"></i>
                     <span class="hidden sm:inline">Estructura GitHub</span>
                 </button>
             </div>
@@ -104,54 +104,54 @@
     <section class="relative pt-8 pb-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div class="max-w-2xl">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-3">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/15 border border-red-600/30 text-red-400 text-xs font-semibold mb-3">
+                    <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
                     Archivo Digital Comunitario
                 </div>
                 <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-                    Explora nuestro patrimonio en <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Realidad Aumentada</span>
+                    Explora nuestro patrimonio en <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-red-400 to-white">Realidad Aumentada</span>
                 </h2>
-                <p class="text-slate-400 text-sm sm:text-base mt-2">
+                <p class="text-zinc-400 text-sm sm:text-base mt-2">
                     Selecciona una comunidad para filtrar los escaneos 3D, inspecciona cada pieza desde cualquier ángulo o proyéctala en tu espacio físico.
                 </p>
             </div>
 
             <!-- Buscador rápido -->
             <div class="relative w-full md:w-72">
-                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                 <input 
                     type="text" 
                     id="search-input"
                     placeholder="Buscar pieza, sitio, monumento..." 
-                    class="w-full pl-10 pr-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition"
+                    class="w-full pl-10 pr-4 py-2.5 bg-zinc-900 border border-zinc-800 rounded-xl text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition"
                 >
             </div>
         </div>
 
         <!-- PESTAÑAS DE COMUNIDADES (NUEVO LEÓN, SAN LUIS POTOSÍ, CAMPECHE) -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2" id="community-filters">
-            <button data-community="TODOS" class="filter-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-emerald-600 text-white shadow-lg shadow-emerald-950/50">
+            <button data-community="TODOS" class="filter-btn active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-red-600 text-white shadow-lg shadow-red-950/50">
                 <i data-lucide="globe" class="w-4 h-4"></i>
                 Todas las Comunidades
-                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-black/20">0</span>
+                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-black/30">0</span>
             </button>
 
-            <button data-community="NUEVO LEON" class="filter-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-slate-800/80 text-slate-300 hover:bg-slate-800 border border-slate-700/80">
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <button data-community="NUEVO LEON" class="filter-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800">
+                <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
                 Nuevo León
-                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-700 text-slate-300">0</span>
+                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-zinc-800 text-zinc-300">0</span>
             </button>
 
-            <button data-community="SAN LUIS POTOSI" class="filter-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-slate-800/80 text-slate-300 hover:bg-slate-800 border border-slate-700/80">
-                <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+            <button data-community="SAN LUIS POTOSI" class="filter-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
                 San Luis Potosí
-                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-700 text-slate-300">0</span>
+                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-zinc-800 text-zinc-300">0</span>
             </button>
 
-            <button data-community="CAMPECHE" class="filter-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-slate-800/80 text-slate-300 hover:bg-slate-800 border border-slate-700/80">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+            <button data-community="CAMPECHE" class="filter-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition whitespace-nowrap bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800">
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-400"></span>
                 Campeche
-                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-slate-700 text-slate-300">0</span>
+                <span class="count-badge ml-1 px-2 py-0.5 text-xs rounded-full bg-zinc-800 text-zinc-300">0</span>
             </button>
         </div>
     </section>
@@ -159,12 +159,12 @@
     <!-- CATÁLOGO VISUAL DE MODELOS 3D (GRID) -->
     <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
         <!-- Mensaje cuando no hay resultados -->
-        <div id="empty-state" class="hidden py-20 text-center bg-slate-900/50 rounded-3xl border border-slate-800">
-            <div class="w-16 h-16 rounded-2xl bg-slate-800 flex items-center justify-center mx-auto mb-4 text-slate-400">
+        <div id="empty-state" class="hidden py-20 text-center bg-zinc-900/50 rounded-3xl border border-zinc-800">
+            <div class="w-16 h-16 rounded-2xl bg-zinc-800 flex items-center justify-center mx-auto mb-4 text-zinc-400">
                 <i data-lucide="package-search" class="w-8 h-8"></i>
             </div>
             <h3 class="text-lg font-bold text-white">No se encontraron modelos</h3>
-            <p class="text-slate-400 text-sm mt-1">Intenta con otro término de búsqueda o cambia de comunidad.</p>
+            <p class="text-zinc-400 text-sm mt-1">Intenta con otro término de búsqueda o cambia de comunidad.</p>
         </div>
 
         <!-- Cuadrícula de Tarjetas -->
@@ -174,19 +174,19 @@
     </main>
 
     <!-- MODAL VISOR 3D Y REALIDAD AUMENTADA (AR) -->
-    <div id="viewer-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-6">
-        <div class="bg-slate-900 border border-slate-700/80 rounded-3xl w-full max-w-5xl h-[92vh] sm:h-[85vh] flex flex-col lg:flex-row overflow-hidden shadow-2xl relative">
+    <div id="viewer-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-6">
+        <div class="bg-zinc-950 border border-zinc-800 rounded-3xl w-full max-w-5xl h-[92vh] sm:h-[85vh] flex flex-col lg:flex-row overflow-hidden shadow-2xl relative">
             
             <!-- Botón Cerrar Modal -->
-            <button onclick="closeViewer()" class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-slate-800/90 hover:bg-rose-600 text-white flex items-center justify-center border border-slate-700 transition shadow-lg">
+            <button onclick="closeViewer()" class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-zinc-900/90 hover:bg-red-600 text-white flex items-center justify-center border border-zinc-700 transition shadow-lg">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
 
             <!-- Columna Izquierda: Lienzo 3D Interactivo -->
-            <div class="relative w-full lg:w-2/3 h-[55%] lg:h-full bg-gradient-to-b from-slate-800 via-slate-900 to-slate-950 flex items-center justify-center">
+            <div class="relative w-full lg:w-2/3 h-[55%] lg:h-full bg-gradient-to-b from-zinc-900 via-zinc-950 to-black flex items-center justify-center">
                 <!-- Etiqueta superior en el visor -->
                 <div class="absolute top-4 left-4 z-20 flex items-center gap-2 pointer-events-none">
-                    <span id="modal-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    <span id="modal-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-red-600/20 text-red-400 border border-red-600/30">
                         COMUNIDAD
                     </span>
                 </div>
@@ -212,7 +212,7 @@
                     </div>
 
                     <!-- Botón Nativo de Realidad Aumentada -->
-                    <button slot="ar-button" class="absolute bottom-4 right-4 z-20 flex items-center gap-2 px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-xl shadow-emerald-950/60 transition transform active:scale-95">
+                    <button slot="ar-button" class="absolute bottom-4 right-4 z-20 flex items-center gap-2 px-5 py-3 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm shadow-xl shadow-red-950/70 transition transform active:scale-95">
                         <i data-lucide="smartphone" class="w-5 h-5"></i>
                         Ver en tu espacio (AR)
                     </button>
@@ -220,52 +220,52 @@
 
                 <!-- Controles rápidos del visor (Rotación / Reset) -->
                 <div class="absolute bottom-4 left-4 z-20 flex items-center gap-2">
-                    <button id="toggle-rotate-btn" onclick="toggleAutoRotate()" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-emerald-400 border border-slate-700 transition" title="Pausar/Reanudar rotación">
+                    <button id="toggle-rotate-btn" onclick="toggleAutoRotate()" class="p-2.5 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 text-red-500 border border-zinc-700 transition" title="Pausar/Reanudar rotación">
                         <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                     </button>
-                    <button onclick="resetCamera()" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition" title="Centrar cámara">
+                    <button onclick="resetCamera()" class="p-2.5 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 text-white border border-zinc-700 transition" title="Centrar cámara">
                         <i data-lucide="maximize-2" class="w-4 h-4"></i>
                     </button>
                 </div>
             </div>
 
             <!-- Columna Derecha: Ficha Técnica y Detalles -->
-            <div class="w-full lg:w-1/3 h-[45%] lg:h-full p-6 overflow-y-auto flex flex-col justify-between bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800">
+            <div class="w-full lg:w-1/3 h-[45%] lg:h-full p-6 overflow-y-auto flex flex-col justify-between bg-zinc-950 border-t lg:border-t-0 lg:border-l border-zinc-800">
                 <div>
-                    <div class="flex items-center gap-2 text-xs text-slate-400 mb-2">
-                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <div class="flex items-center gap-2 text-xs text-zinc-400 mb-2">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-red-500"></i>
                         <span id="modal-location">Ubicación</span>
                     </div>
                     <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-white leading-snug">
                         Título del Modelo
                     </h3>
-                    <p id="modal-description" class="text-slate-300 text-sm mt-3 leading-relaxed">
+                    <p id="modal-description" class="text-zinc-300 text-sm mt-3 leading-relaxed">
                         Descripción detallada del objeto o sitio escaneado.
                     </p>
 
                     <!-- Metadatos técnicos -->
-                    <div class="mt-6 pt-5 border-t border-slate-800 space-y-3">
+                    <div class="mt-6 pt-5 border-t border-zinc-800 space-y-3">
                         <div class="flex justify-between text-xs">
-                            <span class="text-slate-400">Comunidad:</span>
+                            <span class="text-zinc-400">Comunidad:</span>
                             <span id="modal-community-text" class="font-semibold text-white">-</span>
                         </div>
                         <div class="flex justify-between text-xs">
-                            <span class="text-slate-400">Técnica de captura:</span>
-                            <span id="modal-technique" class="font-medium text-slate-200">Fotogrametría / LiDAR</span>
+                            <span class="text-zinc-400">Técnica de captura:</span>
+                            <span id="modal-technique" class="font-medium text-zinc-200">Fotogrametría / LiDAR</span>
                         </div>
                         <div class="flex justify-between text-xs">
-                            <span class="text-slate-400">Fecha de registro:</span>
-                            <span id="modal-date" class="font-medium text-slate-200">-</span>
+                            <span class="text-zinc-400">Fecha de registro:</span>
+                            <span id="modal-date" class="font-medium text-zinc-200">-</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Nota de uso AR -->
-                <div class="mt-6 p-3.5 rounded-2xl bg-slate-800/60 border border-slate-700/70">
+                <div class="mt-6 p-3.5 rounded-2xl bg-zinc-900 border border-zinc-800">
                     <div class="flex items-start gap-2.5">
-                        <i data-lucide="info" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                        <p class="text-xs text-slate-300 leading-relaxed">
-                            <strong>Tip AR:</strong> Si abres esta página desde tu celular (Android o iPhone), presiona el botón verde <em>"Ver en tu espacio (AR)"</em> para colocar el modelo a escala real usando tu cámara.
+                        <i data-lucide="info" class="w-4 h-4 text-red-500 shrink-0 mt-0.5"></i>
+                        <p class="text-xs text-zinc-300 leading-relaxed">
+                            <strong>Tip AR:</strong> Si abres esta página desde tu celular (Android o iPhone), presiona el botón rojo <em>"Ver en tu espacio (AR)"</em> para colocar el modelo a escala real usando tu cámara.
                         </p>
                     </div>
                 </div>
@@ -274,41 +274,41 @@
     </div>
 
     <!-- MODAL GUÍA DE ESTRUCTURA PARA GITHUB -->
-    <div id="guide-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-            <button onclick="toggleModal('guide-modal', false)" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+    <div id="guide-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-zinc-950 border border-zinc-800 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="toggleModal('guide-modal', false)" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-900 hover:bg-red-600 text-zinc-300 hover:text-white flex items-center justify-center transition">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
 
             <div class="flex items-center gap-3 mb-4">
-                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                <div class="w-10 h-10 rounded-xl bg-red-600/20 text-red-500 flex items-center justify-center">
                     <i data-lucide="git-branch" class="w-5 h-5"></i>
                 </div>
                 <div>
                     <h3 class="text-lg font-bold text-white">Subida Automática desde GitHub (Sin tocar código)</h3>
-                    <p class="text-xs text-slate-400">Solo arrastra tus archivos a las carpetas de tu repositorio</p>
+                    <p class="text-xs text-zinc-400">Solo arrastra tus archivos a las carpetas de tu repositorio</p>
                 </div>
             </div>
 
-            <div class="space-y-4 text-sm text-slate-300">
+            <div class="space-y-4 text-sm text-zinc-300">
                 <p>La página lee automáticamente tus carpetas en GitHub. Solo respeta esta estructura:</p>
                 
-                <pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs font-mono text-emerald-400 overflow-x-auto">
+                <pre class="bg-black p-4 rounded-xl border border-zinc-800 text-xs font-mono text-red-400 overflow-x-auto">
 tu-repositorio/
-├── index.html                  <span class="text-slate-500"># Este archivo (configurado una sola vez)</span>
+├── index.html                  <span class="text-zinc-500"># Este archivo (configurado una sola vez)</span>
 └── modelos/
     ├── nuevo-leon/
-    │   ├── cerro-de-la-silla.glb   <span class="text-slate-500"># Aparece como "Cerro De La Silla"</span>
-    │   ├── cerro-de-la-silla.jpg   <span class="text-slate-500"># Opcional: Miniatura personalizada</span>
-    │   └── cerro-de-la-silla.usdz  <span class="text-slate-500"># Opcional: AR nativo para iPhone</span>
+    │   ├── cerro-de-la-silla.glb   <span class="text-zinc-500"># Aparece como "Cerro De La Silla"</span>
+    │   ├── cerro-de-la-silla.jpg   <span class="text-zinc-500"># Opcional: Miniatura personalizada</span>
+    │   └── cerro-de-la-silla.usdz  <span class="text-zinc-500"># Opcional: AR nativo para iPhone</span>
     ├── san-luis-potosi/
     │   └── caja-del-agua.glb
     └── campeche/
         └── puerta-de-tierra.glb</pre>
 
-                <div class="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-3.5 text-xs text-emerald-200 space-y-1.5">
+                <div class="bg-red-600/10 border border-red-600/20 rounded-xl p-3.5 text-xs text-red-200 space-y-1.5">
                     <p><strong>¿Cómo subir un modelo nuevo en 30 segundos?</strong></p>
-                    <ol class="list-decimal list-inside space-y-1 text-slate-300">
+                    <ol class="list-decimal list-inside space-y-1 text-zinc-300">
                         <li>Abre tu repositorio en GitHub y entra a <code>modelos/</code> + tu comunidad.</li>
                         <li>Haz clic en <strong>Add file → Upload files</strong>.</li>
                         <li>Arrastra tu archivo <code>.glb</code> (usa guiones en lugar de espacios, ej. <code>templo-san-francisco.glb</code>).</li>
@@ -316,7 +316,7 @@ tu-repositorio/
                     </ol>
                 </div>
 
-                <div class="bg-amber-500/10 border border-amber-500/20 rounded-xl p-3.5 text-xs text-amber-200">
+                <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3.5 text-xs text-zinc-300">
                     <strong>Tip de rendimiento:</strong> GitHub permite archivos de hasta <strong>100 MB</strong>, pero procura exportar tus <code>.glb</code> entre <strong>5 MB y 20 MB</strong> para que abran rápido en celulares con datos móviles.
                 </div>
             </div>
@@ -324,8 +324,8 @@ tu-repositorio/
     </div>
 
     <!-- FOOTER -->
-    <footer class="border-t border-slate-800/80 bg-slate-950 py-6 px-4 text-center text-xs text-slate-500">
-        <p>Proyecto <strong class="text-slate-300">Mapeando y Preservando</strong> • Comunidades: Nuevo León, San Luis Potosí y Campeche.</p>
+    <footer class="border-t border-zinc-900 bg-black py-6 px-4 text-center text-xs text-zinc-500">
+        <p>Proyecto <strong class="text-white">Mapeando y Preservando</strong> • Comunidades: Nuevo León, San Luis Potosí y Campeche.</p>
     </footer>
 
     <!-- LÓGICA Y CONEXIÓN AUTOMÁTICA CON GITHUB -->
@@ -343,9 +343,9 @@ tu-repositorio/
 
         // Mapeo exacto entre el nombre de la carpeta en GitHub y la comunidad
         const CARPETAS_COMUNIDADES = [
-            { carpeta: "nuevo-leon", comunidad: "NUEVO LEON", ubicacionDefault: "Nuevo León, México", colorHex: "fbbf24" },
-            { carpeta: "san-luis-potosi", comunidad: "SAN LUIS POTOSI", ubicacionDefault: "San Luis Potosí, México", colorHex: "38bdf8" },
-            { carpeta: "campeche", comunidad: "CAMPECHE", ubicacionDefault: "Campeche, México", colorHex: "fb7185" }
+            { carpeta: "nuevo-leon", comunidad: "NUEVO LEON", ubicacionDefault: "Nuevo León, México", colorHex: "ffffff" },
+            { carpeta: "san-luis-potosi", comunidad: "SAN LUIS POTOSI", ubicacionDefault: "San Luis Potosí, México", colorHex: "ef4444" },
+            { carpeta: "campeche", comunidad: "CAMPECHE", ubicacionDefault: "Campeche, México", colorHex: "a1a1aa" }
         ];
 
         // Modelos de respaldo (se muestran solo si aún no configuras tu usuario de GitHub)
@@ -414,8 +414,8 @@ tu-repositorio/
             // Mostrar indicador de carga mientras consulta GitHub
             grid.innerHTML = `
                 <div class="col-span-full py-16 text-center">
-                    <div class="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
-                    <p class="text-slate-400 text-sm">Sincronizando modelos desde GitHub...</p>
+                    <div class="w-10 h-10 border-4 border-red-600 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+                    <p class="text-zinc-400 text-sm">Sincronizando modelos desde GitHub...</p>
                 </div>
             `;
 
@@ -445,7 +445,7 @@ tu-repositorio/
                         const baseUrl = `https://raw.githubusercontent.com/${CONFIG_GITHUB.usuario}/${CONFIG_GITHUB.repositorio}/${CONFIG_GITHUB.rama}/${CONFIG_GITHUB.carpetaBase}/${item.carpeta}`;
 
                         // Verificar si el usuario subió una imagen con el mismo nombre (.jpg o .png)
-                        let imagenPortada = `https://placehold.co/600x400/1e293b/${item.colorHex}?text=${encodeURIComponent(formatearNombreArchivo(archivo.name))}`;
+                        let imagenPortada = `https://placehold.co/600x400/18181b/${item.colorHex}?text=${encodeURIComponent(formatearNombreArchivo(archivo.name))}`;
                         if (nombresArchivos.has(`${baseName.toLowerCase()}.jpg`)) {
                             imagenPortada = `${baseUrl}/${baseName}.jpg`;
                         } else if (nombresArchivos.has(`${baseName.toLowerCase()}.png`)) {
@@ -487,18 +487,18 @@ tu-repositorio/
         const ESTILOS_COMUNIDAD = {
             "NUEVO LEON": {
                 nombre: "Nuevo León",
-                badgeClass: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-                dotClass: "bg-amber-400"
+                badgeClass: "bg-white/15 text-white border-white/30",
+                dotClass: "bg-white"
             },
             "SAN LUIS POTOSI": {
                 nombre: "San Luis Potosí",
-                badgeClass: "bg-sky-500/15 text-sky-300 border-sky-500/30",
-                dotClass: "bg-sky-400"
+                badgeClass: "bg-red-600/20 text-red-400 border-red-500/40",
+                dotClass: "bg-red-500"
             },
             "CAMPECHE": {
                 nombre: "Campeche",
-                badgeClass: "bg-rose-500/15 text-rose-300 border-rose-500/30",
-                dotClass: "bg-rose-400"
+                badgeClass: "bg-zinc-800/90 text-zinc-200 border-zinc-600/50",
+                dotClass: "bg-zinc-400"
             }
         };
 
@@ -552,24 +552,24 @@ tu-repositorio/
             filtrados.forEach(modelo => {
                 const estilo = ESTILOS_COMUNIDAD[modelo.comunidad] || {
                     nombre: modelo.comunidad,
-                    badgeClass: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-                    dotClass: "bg-emerald-400"
+                    badgeClass: "bg-red-600/20 text-red-400 border-red-500/30",
+                    dotClass: "bg-red-500"
                 };
 
                 const card = document.createElement("article");
-                card.className = "group bg-slate-900/90 border border-slate-800 hover:border-emerald-500/50 rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-950/30";
+                card.className = "group bg-zinc-900/90 border border-zinc-800 hover:border-red-600/70 rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-red-950/30";
 
                 card.innerHTML = `
                     <div>
                         <!-- Imagen / Vista previa -->
-                        <div class="relative h-52 bg-slate-800 overflow-hidden cursor-pointer" onclick="openViewer('${modelo.id}')">
+                        <div class="relative h-52 bg-zinc-950 overflow-hidden cursor-pointer" onclick="openViewer('${modelo.id}')">
                             <img 
                                 src="${modelo.imagenPortada}" 
                                 alt="${modelo.titulo}"
-                                onerror="this.src='https://placehold.co/600x400/1e293b/94a3b8?text=Vista+Previa+3D'"
+                                onerror="this.src='https://placehold.co/600x400/18181b/ffffff?text=Vista+Previa+3D'"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                             >
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-80"></div>
                             
                             <!-- Badge Comunidad -->
                             <div class="absolute top-3.5 left-3.5">
@@ -580,21 +580,21 @@ tu-repositorio/
                             </div>
 
                             <!-- Icono 3D / AR flotante -->
-                            <div class="absolute bottom-3.5 right-3.5 w-10 h-10 rounded-2xl bg-slate-900/90 border border-slate-700 text-emerald-400 flex items-center justify-center group-hover:bg-emerald-500 group-hover:text-slate-950 transition">
+                            <div class="absolute bottom-3.5 right-3.5 w-10 h-10 rounded-2xl bg-zinc-950/90 border border-zinc-700 text-red-500 flex items-center justify-center group-hover:bg-red-600 group-hover:text-white group-hover:border-red-500 transition">
                                 <i data-lucide="view" class="w-5 h-5"></i>
                             </div>
                         </div>
 
                         <!-- Contenido de la tarjeta -->
                         <div class="p-5">
-                            <div class="flex items-center gap-1.5 text-xs text-slate-400 mb-1.5">
-                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-500"></i>
+                            <div class="flex items-center gap-1.5 text-xs text-zinc-400 mb-1.5">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-red-500"></i>
                                 <span class="truncate">${modelo.ubicacion}</span>
                             </div>
-                            <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition cursor-pointer" onclick="openViewer('${modelo.id}')">
+                            <h3 class="text-lg font-bold text-white group-hover:text-red-400 transition cursor-pointer" onclick="openViewer('${modelo.id}')">
                                 ${modelo.titulo}
                             </h3>
-                            <p class="text-slate-400 text-xs sm:text-sm mt-2 line-clamp-2 leading-relaxed">
+                            <p class="text-zinc-400 text-xs sm:text-sm mt-2 line-clamp-2 leading-relaxed">
                                 ${modelo.descripcion}
                             </p>
                         </div>
@@ -604,7 +604,7 @@ tu-repositorio/
                     <div class="px-5 pb-5 pt-2">
                         <button 
                             onclick="openViewer('${modelo.id}')"
-                            class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-emerald-600 text-white font-semibold text-sm flex items-center justify-center gap-2 transition border border-slate-700 hover:border-emerald-500"
+                            class="w-full py-2.5 px-4 rounded-xl bg-zinc-950 hover:bg-red-600 text-white font-semibold text-sm flex items-center justify-center gap-2 transition border border-zinc-800 hover:border-red-500"
                         >
                             <i data-lucide="box" class="w-4 h-4"></i>
                             Abrir en 3D y AR
@@ -670,12 +670,12 @@ tu-repositorio/
             const btn = document.getElementById("toggle-rotate-btn");
             if (viewer.hasAttribute("auto-rotate")) {
                 viewer.removeAttribute("auto-rotate");
-                btn.classList.remove("text-emerald-400");
-                btn.classList.add("text-slate-400");
+                btn.classList.remove("text-red-500");
+                btn.classList.add("text-zinc-500");
             } else {
                 viewer.setAttribute("auto-rotate", "");
-                btn.classList.add("text-emerald-400");
-                btn.classList.remove("text-slate-400");
+                btn.classList.add("text-red-500");
+                btn.classList.remove("text-zinc-500");
             }
         }
 
@@ -709,13 +709,13 @@ tu-repositorio/
                 btn.addEventListener("click", () => {
                     // Quitar estado activo de todos
                     filterButtons.forEach(b => {
-                        b.classList.remove("bg-emerald-600", "text-white", "shadow-lg", "shadow-emerald-950/50");
-                        b.classList.add("bg-slate-800/80", "text-slate-300", "border", "border-slate-700/80");
+                        b.classList.remove("bg-red-600", "text-white", "shadow-lg", "shadow-red-950/50");
+                        b.classList.add("bg-zinc-900", "text-zinc-300", "border", "border-zinc-800");
                     });
 
                     // Activar el seleccionado
-                    btn.classList.remove("bg-slate-800/80", "text-slate-300", "border", "border-slate-700/80");
-                    btn.classList.add("bg-emerald-600", "text-white", "shadow-lg", "shadow-emerald-950/50");
+                    btn.classList.remove("bg-zinc-900", "text-zinc-300", "border", "border-zinc-800");
+                    btn.classList.add("bg-red-600", "text-white", "shadow-lg", "shadow-red-950/50");
 
                     comunidadActual = btn.getAttribute("data-community");
                     renderizarCatalogo();
